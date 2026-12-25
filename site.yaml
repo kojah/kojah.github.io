@@ -21,11 +21,11 @@ githubUrl:   https://github.com/kojah
 # About — one entry per paragraph ─────────────────────────────
 about:
   - I build the systems around AI agents — memory, retrieval, and the infrastructure
-    that runs them. Lately that means Ragabond, a searchable memory for coding agents,
+    that runs them. Current work — Ragabond, a searchable memory for coding agents,
     and Gohawk, a static analyzer for Go concurrency and resource bugs.
   - At Memorial Sloan Kettering I work on cBioPortal's data platform. I care about
-    systems that are observable, predictable, and verified. Most of my work lately
-    has been in Rust, Go, Python, and TypeScript on top of Kubernetes and AWS.
+    systems that are observable, predictable, and verified. Most of my recent work
+    is Rust, Go, Python, and TypeScript on Kubernetes and AWS.
 
 # Skills ──────────────────────────────────────────────────────
 skills:
@@ -46,51 +46,51 @@ experience:
     title: Bioinformatics Engineer
     org: Memorial Sloan Kettering
     summary: >
-      Migrated cBioPortal from MySQL to ClickHouse and retired MySQL; developed
-      blue-green deployments to keep the website available during data imports. To
-      protect patient privacy and decouple study data from its database representation,
-      designed a federated backend for cBioPortal: a Go proxy that streams NCI Secure
-      Data Enclave studies in parallel batches, so the portal shows them without
-      importing them and patient-level data never leaves NCI. Develop in cBioPortal's
-      Spring Boot backend and Java import pipelines, including the migration to Spring
-      Boot 4 and Spring Batch 6. Manage cBioPortal's AWS EKS clusters: set up Karpenter
-      autoscaling on EC2 Spot, maintain Terraform node groups and ArgoCD GitOps
-      deployments, and implement dynamic scaling for EC2 and RDS. Connect Hermes Agent,
-      a persistent AI assistant, to an MCP server that runs data imports, with Slack,
-      Discord, and Telegram gateways. Migrate Cron imports to Apache Airflow in Docker
-      containers and move GitHub-backed study data to Amazon S3 and Databricks, reducing
-      Git LFS usage. Engineer Google BigQuery ETL pipelines for the National Cancer
-      Institute, making Cancer Research Data Commons datasets publicly accessible
-      through cBioPortal Datahub.
+      Migrated cBioPortal from MySQL to ClickHouse and retired MySQL. Built
+      blue-green deployments so the site stays up during data imports. Designed
+      a federated backend that decouples study data from its database
+      representation and protects patient privacy — a Go proxy streams NCI
+      Secure Data Enclave studies in parallel batches, so the portal shows them
+      without importing them and patient-level data never leaves NCI. Develop
+      in cBioPortal's Spring Boot backend and Java import pipelines, including
+      the Spring Boot 4 and Spring Batch 6 migration. Manage cBioPortal's AWS
+      EKS clusters: Karpenter autoscaling on EC2 Spot, Terraform node groups,
+      ArgoCD GitOps, dynamic scaling for EC2 and RDS. Connect Hermes Agent, a
+      persistent AI assistant, to an MCP server running data imports, with
+      Slack, Discord, and Telegram gateways. Migrating Cron imports to Apache
+      Airflow in Docker and GitHub-backed study data to Amazon S3 and
+      Databricks, cutting Git LFS usage. Build Google BigQuery ETL pipelines
+      for the National Cancer Institute, making Cancer Research Data Commons
+      datasets public through cBioPortal Datahub.
 
   - when: Oct 2022 — Jun 2023
     title: Software Engineer
     org: Massachusetts General Hospital
     summary: >
-      Managed clinical and imaging data ingestion for DISCOVERY and MarkVCID, studies
-      of biomarkers for cognitive impairment and dementia. Strengthened MRI validation
-      before quality control and anonymized clinical form data for distribution to
-      outside researchers.
+      Managed clinical and imaging data ingestion for DISCOVERY and MarkVCID,
+      studies of biomarkers for cognitive impairment and dementia. Strengthened
+      MRI validation ahead of quality control; anonymized clinical form data for
+      distribution to outside researchers.
 
   - when: May 2021 — May 2022
     title: Research Intern
     org: Boston Children's Hospital
     summary: >
-      Built a PyTorch model to predict neurological biomarkers. Evaluated convolutional
-      neural networks and sampling strategies for underrepresented age groups, finding
-      that oversampling performed best.
+      Built a PyTorch model to predict neurological biomarkers. Evaluated
+      convolutional neural networks and sampling strategies for underrepresented
+      age groups; oversampling performed best.
 
 # Projects ────────────────────────────────────────────────────
 projects:
   - name: Gohawk
     lang: Go
     url: https://gohawk.dev
-    desc: Static analyzer for Go concurrency and resource bugs, with 168 GitHub stars. SSA-based, with compositional function summaries; analyzes all of Kubernetes (about 1,600 packages) in 76 seconds. Across 500 scanned repositories, 246 of 248 reviewed findings were real problems, and they led to 13 merged fixes in 11 open-source projects, including Docker, Kubernetes, and Caddy.
+    desc: Static analyzer for Go concurrency and resource bugs. 168 GitHub stars. SSA-based with compositional function summaries; analyzes all of Kubernetes (~1,600 packages) in 76 seconds. Of 500 scanned repositories, 246 of 248 reviewed findings were real problems, leading to 13 merged fixes in 11 open-source projects, including Docker, Kubernetes, and Caddy.
 
   - name: Ragabond
     lang: Rust
     url: https://getmash.io
-    desc: Searchable memory for coding agents, with a desktop app and Raycast extension. A Rust CLI and MCP server that let coding agents retrieve prior conversations across six agent tools, with hybrid retrieval on Qdrant — filtered HNSW and BM25 fused by reciprocal rank and reranked by a cross-encoder — and a memory layer that cites its sources. Live word search answers each keystroke in under 100 ms over about 400,000 messages. Models run through ONNX Runtime on Core ML, DirectML and CUDA; on an NVIDIA T4, embedding ran about 9× faster than the CPU. A centralized PostgreSQL service syncs history across machines, with consistency checked in bounded TLA+ models, and an Insights layer reflects on agent usage with citations verified against the source chats. Ragabond's own development is carried out by a graph-based agent harness on LangGraph — multi-agent engineering orgs coordinated through deterministic approval gates. My own deployment indexes 4,500+ chats across four machines.
+    desc: Searchable memory for coding agents, with a desktop app and Raycast extension. A Rust CLI and MCP server retrieve prior conversations across six agent tools. Hybrid retrieval on Qdrant — filtered HNSW and BM25 fused by reciprocal rank, reranked by a cross-encoder — over a memory layer that cites its sources. Live word search answers each keystroke in under 100 ms over ~400,000 messages. Models run through ONNX Runtime on Core ML, DirectML, and CUDA; on an NVIDIA T4, embedding ran ~9× faster than CPU. A centralized PostgreSQL service syncs history across machines, consistency checked in bounded TLA+ models. An Insights layer reflects on agent usage, citations verified against the source chats. Ragabond itself is built by a graph-based LangGraph harness — multi-agent engineering orgs coordinated through deterministic approval gates. My deployment indexes 4,500+ chats across four machines.
 
 
 # Education ───────────────────────────────────────────────────
