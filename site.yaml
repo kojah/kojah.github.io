@@ -21,7 +21,7 @@ githubUrl:   https://github.com/kojah
 # About — one entry per paragraph ─────────────────────────────
 about:
   - I build the systems around AI agents — memory, retrieval, and the infrastructure
-    that runs them. Lately that means Mash, a searchable memory for coding agents,
+    that runs them. Lately that means Ragabond, a searchable memory for coding agents,
     and Gohawk, a static analyzer for Go concurrency and resource bugs.
   - At Memorial Sloan Kettering I work on cBioPortal's data platform. I care about
     systems that are observable, predictable, and verified. Most of my work lately
@@ -30,11 +30,11 @@ about:
 # Skills ──────────────────────────────────────────────────────
 skills:
   - group: Languages
-    items: [Rust, Go, Python, TypeScript, Swift, "C#", SQL]
+    items: [Go, Java, Rust, Python, TypeScript, SQL]
   - group: AI Agents & Retrieval
-    items: [MCP servers, LLM integration, Semantic embeddings, Hybrid retrieval, Cross-encoder reranking, Qdrant, ONNX Runtime]
+    items: [LangGraph agent harnesses, Multi-agent orchestration, MCP servers, LLM integration, Semantic embeddings, Hybrid retrieval, Cross-encoder reranking, Qdrant, ONNX Runtime]
   - group: Systems & Data
-    items: [Tokio/Axum, gRPC/Protobuf, WebSockets, SQLite, ClickHouse, BigQuery, Airflow]
+    items: [Spring Boot, Tokio/Axum, gRPC/Protobuf, PostgreSQL, SQLite, DuckDB, ClickHouse, BigQuery, Airflow]
   - group: Infrastructure
     items: [Kubernetes (EKS), Karpenter, Terraform, Docker, ArgoCD, Ansible, AWS]
   - group: Analysis & Verification
@@ -46,16 +46,22 @@ experience:
     title: Bioinformatics Engineer
     org: Memorial Sloan Kettering
     summary: >
-      Migrated cBioPortal from MySQL to ClickHouse with blue-green deployments that
-      keep the site available during imports. To protect patient privacy and decouple
-      study data from its database representation, designed a federated backend: a Go
-      proxy that streams NCI Secure Data Enclave studies in parallel batches, so the
-      portal shows them without importing them and patient-level data never leaves NCI.
-      Manage cBioPortal's AWS EKS clusters: set up Karpenter autoscaling NodePools on
-      EC2 Spot, and maintain Terraform node groups and ArgoCD GitOps deployments. Moved
-      imports from Cron to Airflow and storage to S3 and Databricks. Engineered BigQuery
-      ETL pipelines for the National Cancer Institute. Run Hermes Agent, a persistent AI
-      assistant with Slack, Discord, and Telegram gateways, for under $0.50 a day.
+      Migrated cBioPortal from MySQL to ClickHouse and retired MySQL; developed
+      blue-green deployments to keep the website available during data imports. To
+      protect patient privacy and decouple study data from its database representation,
+      designed a federated backend for cBioPortal: a Go proxy that streams NCI Secure
+      Data Enclave studies in parallel batches, so the portal shows them without
+      importing them and patient-level data never leaves NCI. Develop in cBioPortal's
+      Spring Boot backend and Java import pipelines, including the migration to Spring
+      Boot 4 and Spring Batch 6. Manage cBioPortal's AWS EKS clusters: set up Karpenter
+      autoscaling on EC2 Spot, maintain Terraform node groups and ArgoCD GitOps
+      deployments, and implement dynamic scaling for EC2 and RDS. Connect Hermes Agent,
+      a persistent AI assistant, to an MCP server that runs data imports, with Slack,
+      Discord, and Telegram gateways. Migrate Cron imports to Apache Airflow in Docker
+      containers and move GitHub-backed study data to Amazon S3 and Databricks, reducing
+      Git LFS usage. Engineer Google BigQuery ETL pipelines for the National Cancer
+      Institute, making Cancer Research Data Commons datasets publicly accessible
+      through cBioPortal Datahub.
 
   - when: Oct 2022 — Jun 2023
     title: Software Engineer
@@ -79,12 +85,12 @@ projects:
   - name: Gohawk
     lang: Go
     url: https://gohawk.dev
-    desc: Static analyzer for Go concurrency and resource bugs, with 165 GitHub stars. SSA-based, with compositional function summaries; analyzes all of Kubernetes (about 1,600 packages) in 76 seconds. Across 500 scanned repositories, 246 of 248 reviewed findings were real problems, and they led to 13 merged fixes in 11 open-source projects, including Docker, Kubernetes, and Caddy.
+    desc: Static analyzer for Go concurrency and resource bugs, with 168 GitHub stars. SSA-based, with compositional function summaries; analyzes all of Kubernetes (about 1,600 packages) in 76 seconds. Across 500 scanned repositories, 246 of 248 reviewed findings were real problems, and they led to 13 merged fixes in 11 open-source projects, including Docker, Kubernetes, and Caddy.
 
-  - name: Mash
+  - name: Ragabond
     lang: Rust
     url: https://getmash.io
-    desc: Searchable memory for coding agents. A CLI and MCP server that retrieve prior conversations across six agent tools, with hybrid retrieval on Qdrant, a memory layer that cites its sources, and replication verified with 26 bounded TLA+ models. Models run through ONNX Runtime on Core ML, DirectML and CUDA; on an NVIDIA T4, embedding ran about 9× faster than the CPU. Its Raycast extension answers each keystroke in under 100 ms over about 400,000 messages on a laptop. My own deployment indexes 4,500+ chats across four machines.
+    desc: Searchable memory for coding agents, with a desktop app and Raycast extension. A Rust CLI and MCP server that let coding agents retrieve prior conversations across six agent tools, with hybrid retrieval on Qdrant — filtered HNSW and BM25 fused by reciprocal rank and reranked by a cross-encoder — and a memory layer that cites its sources. Live word search answers each keystroke in under 100 ms over about 400,000 messages. Models run through ONNX Runtime on Core ML, DirectML and CUDA; on an NVIDIA T4, embedding ran about 9× faster than the CPU. A centralized PostgreSQL service syncs history across machines, with consistency checked in bounded TLA+ models, and an Insights layer reflects on agent usage with citations verified against the source chats. Ragabond's own development is carried out by a graph-based agent harness on LangGraph — multi-agent engineering orgs coordinated through deterministic approval gates. My own deployment indexes 4,500+ chats across four machines.
 
 
 # Education ───────────────────────────────────────────────────
